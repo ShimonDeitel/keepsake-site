@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keepsake - Gift Idea Vault</title>
+<style>
+  :root {
+    --evergreen: #0e1d16;
+    --surface: #16291f;
+    --surface-raised: #1d3529;
+    --paper: #f6f2ea;
+    --berry: #c93544;
+    --berry-bright: #e04b58;
+    --gold: #d4af52;
+    --gold-bright: #e8c468;
+    --ink-faded: rgba(246,242,234,0.62);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--evergreen);
+    color: var(--paper);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  a { color: var(--gold-bright); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 20px;
+  }
+  .brand svg { width: 28px; height: 28px; }
+  nav a { margin-left: 24px; text-decoration: none; color: var(--ink-faded); font-size: 15px; }
+  nav a:hover { color: var(--paper); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 0 90px;
+  }
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding: 30px 0 50px; }
+  }
+  h1 {
+    font-size: 46px;
+    line-height: 1.1;
+    margin: 0 0 20px;
+    font-weight: 800;
+  }
+  h1 span { color: var(--gold-bright); }
+  .sub {
+    font-size: 18px;
+    color: var(--ink-faded);
+    max-width: 480px;
+    margin: 0 0 32px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--berry);
+    color: white;
+    padding: 14px 26px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+  }
+  .cta:hover { background: var(--berry-bright); }
+
+  .gift-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 800px;
+  }
+  .box {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    cursor: default;
+  }
+  .box-body {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 60px;
+    bottom: 10px;
+    background: var(--berry);
+    border-radius: 16px;
+    animation: sway 3.5s ease-in-out infinite;
+  }
+  .box-lid {
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: 30px;
+    height: 44px;
+    background: var(--berry-bright);
+    border-radius: 12px;
+    animation: sway 3.5s ease-in-out infinite;
+  }
+  .ribbon-v {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    bottom: 10px;
+    width: 34px;
+    margin-left: -17px;
+    background: var(--gold);
+  }
+  .ribbon-h {
+    position: absolute;
+    left: -6px;
+    right: -6px;
+    top: 46px;
+    height: 34px;
+    background: var(--gold);
+  }
+  .bow-loop {
+    position: absolute;
+    width: 70px;
+    height: 60px;
+    background: var(--gold-bright);
+    border-radius: 50%;
+    top: -30px;
+  }
+  .bow-loop.left { left: 44px; transform: rotate(-18deg); }
+  .bow-loop.right { right: 44px; transform: rotate(18deg); }
+  .bow-knot {
+    position: absolute;
+    left: 50%;
+    top: -14px;
+    width: 34px;
+    height: 30px;
+    margin-left: -17px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg); }
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    padding: 40px 0 80px;
+  }
+  @media (max-width: 800px) {
+    .features { grid-template-columns: 1fr; }
+  }
+  .feature {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 28px;
+  }
+  .feature .icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 16px;
+  }
+  .feature h3 { margin: 0 0 8px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--ink-faded); font-size: 15px; }
+
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 30px 0;
+    color: var(--ink-faded);
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none">
+        <rect x="10" y="35" width="80" height="55" rx="10" fill="#c93544"/>
+        <rect x="4" y="20" width="92" height="24" rx="8" fill="#e04b58"/>
+        <rect x="42" y="20" width="16" height="70" fill="#d4af52"/>
+        <circle cx="35" cy="10" r="12" fill="#e8c468"/>
+        <circle cx="65" cy="10" r="12" fill="#e8c468"/>
+      </svg>
+      Keepsake
+    </div>
+    <nav>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>A gift vault for <span>everyone you love.</span></h1>
+      <p class="sub">Jot down gift ideas the moment they hit you. Keepsake keeps every idea wrapped safely until you're ready to decide &mdash; then unwrap it with a tap.</p>
+      <a class="cta" href="https://apps.apple.com/app/keepsake-gift-idea-vault">Get Keepsake</a>
+    </div>
+    <div class="gift-scene">
+      <div class="box">
+        <div class="bow-loop left"></div>
+        <div class="bow-loop right"></div>
+        <div class="bow-knot"></div>
+        <div class="box-lid"></div>
+        <div class="box-body"></div>
+        <div class="ribbon-h"></div>
+        <div class="ribbon-v"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#d4af52" stroke-width="1.6"><path d="M12 2v20M2 12h20M6 6l12 12M18 6L6 18" stroke="none"/><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+      <h3>One vault, everyone</h3>
+      <p>A separate space for every person &mdash; family, friends, coworkers &mdash; each with their own occasion note and ideas.</p>
+    </div>
+    <div class="feature">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#e04b58" stroke-width="1.6"><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M4 9l8-5 8 5"/><path d="M12 4v17"/></svg>
+      <h3>Tap to unwrap</h3>
+      <p>Every idea starts as a wrapped box. Reveal it with a tap when you're ready to shop or decide &mdash; a small, satisfying ritual.</p>
+    </div>
+    <div class="feature">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#e8c468" stroke-width="1.6"><path d="M12 21c-5-4-9-7.5-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4.5-4 8-9 12z"/></svg>
+      <h3>Private &amp; offline</h3>
+      <p>Everything stays on your device. No accounts, no tracking, no ads &mdash; just your gift ideas, safely kept.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div>&copy; 2026 Shimon Deitel. All rights reserved.</div>
+    <div><a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="support.html">Support</a></div>
+  </footer>
+</div>
+</body>
+</html>
